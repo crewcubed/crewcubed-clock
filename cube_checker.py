@@ -37,7 +37,7 @@ WINDOW_HOURS = 6
 NOT_CUBES = {'Zee', 'Otto', 'Ruby', 'Magnus'}
 STUDIO = 'crewcubed-template-studio'  # template workers, all pictured by hand: never touched
 
-# The phone's cube pick, as packages/contracts/src/crew-cubed-cubes.ts of jayzizi/crewcubed saves
+# The phone's cube pick, as packages/contracts/src/crew-cubed-cubes.ts of crewcubed/crewcubed saves
 # it: material 'knit' marks it, eyes + 17 x mouth number it in CUBE_NAMES. Change both together.
 CUBE_NAMES = [
     'Chase', 'Grace', 'Leo', 'Quinn', 'Faye', 'Holly', 'Dash', 'Blaze', 'Milo', 'Bolt',

@@ -1,6 +1,6 @@
 name: Hourly tick for Crew Cubed
 
-# jayzizi/crewcubed is a fork of rerun-build/rerun, and GitHub rarely runs scheduled
+# crewcubed/crewcubed is a fork of rerun-build/rerun, and GitHub rarely runs scheduled
 # workflows in a fork. This repo is not a fork: it asks crewcubed to run its follow-Rerun
 # job, which does the real work, and once a day its Crew Campus canary. It also gives new
 # Crew Cubed coworkers a cube picture (cube_checker.py). GitHub also skips
@@ -34,11 +34,11 @@ jobs:
           GH_TOKEN: ${{ secrets.CREW_CUBED_CLOCK_TOKEN }}
         run: |
           if [ -z "$GH_TOKEN" ]; then
-            echo "::error::Secret CREW_CUBED_CLOCK_TOKEN is not set in jayzizi/crewcubed-clock."
+            echo "::error::Secret CREW_CUBED_CLOCK_TOKEN is not set in crewcubed/crewcubed-clock."
             exit 1
           fi
           if [ "${{ inputs.force }}" != "true" ]; then
-            last=$(gh run list -R jayzizi/crewcubed -w crew-cubed-follow-rerun.yml -L 1 --json createdAt --jq '.[0].createdAt // empty')
+            last=$(gh run list -R crewcubed/crewcubed -w crew-cubed-follow-rerun.yml -L 1 --json createdAt --jq '.[0].createdAt // empty')
             if [ -n "$last" ]; then
               age=$(( ($(date -u +%s) - $(date -u -d "$last" +%s)) / 60 ))
               if [ "$age" -lt 50 ]; then
@@ -48,8 +48,8 @@ jobs:
               echo "The follow job last started $age minutes ago ($last)."
             fi
           fi
-          gh workflow run crew-cubed-follow-rerun.yml -R jayzizi/crewcubed --ref dev
-          echo "Asked jayzizi/crewcubed to run crew-cubed-follow-rerun.yml on dev."
+          gh workflow run crew-cubed-follow-rerun.yml -R crewcubed/crewcubed --ref dev
+          echo "Asked crewcubed/crewcubed to run crew-cubed-follow-rerun.yml on dev."
 
       # From 05:00 UTC, the first tick that finds no canary run started today starts one,
       # so a late or skipped tick does not cost a day.
@@ -63,13 +63,13 @@ jobs:
             exit 0
           fi
           today="$(date -u +%F)"
-          last="$(gh run list -R jayzizi/crewcubed --workflow crew-cubed-campus-canary.yml -L 1 --json createdAt --jq '.[0].createdAt // ""')"
+          last="$(gh run list -R crewcubed/crewcubed --workflow crew-cubed-campus-canary.yml -L 1 --json createdAt --jq '.[0].createdAt // ""')"
           if [ "${last:0:10}" = "$today" ]; then
             echo "The canary already ran today ($last)."
             exit 0
           fi
-          gh workflow run crew-cubed-campus-canary.yml -R jayzizi/crewcubed --ref dev
-          echo "Asked jayzizi/crewcubed to run crew-cubed-campus-canary.yml on dev."
+          gh workflow run crew-cubed-campus-canary.yml -R crewcubed/crewcubed --ref dev
+          echo "Asked crewcubed/crewcubed to run crew-cubed-campus-canary.yml on dev."
 
       # A new coworker gets two initials; give it a cube from our image library instead, and
       # give a coworker whose cube was picked in the phone app that cube's picture.
