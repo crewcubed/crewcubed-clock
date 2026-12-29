@@ -33,8 +33,8 @@ import urllib.request
 
 BASE = os.environ.get('CREWCUBED_API_BASE', 'https://app.rerun.build/api/organization/v1').rstrip('/')
 WINDOW_HOURS = 6
-# The library also holds the Praesepe product agents, which are not cubes.
-NOT_CUBES = {'Zee', 'Otto', 'Ruby', 'Magnus', 'Runner'}
+# The library also holds the Praesepe product agents. They are kept for paid templates (Jason 2026-12-29).
+NOT_CUBES = {'Zee', 'Otto', 'Ruby', 'Magnus', 'Runner', 'Posey'}
 STUDIO = 'crewcubed-template-studio'  # template workers, all pictured by hand: never touched
 
 # The phone's cube pick, as packages/contracts/src/crew-cubed-cubes.ts of crewcubed/crewcubed saves

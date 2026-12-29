@@ -73,7 +73,7 @@ class CubeChecker(unittest.TestCase):
         self.assertFalse({p[2] for p in api.patches} & {'zee', 'otto', 'ruby', 'magnus'})
 
     def test_never_a_cube_that_is_only_picked(self):
-        home = ['Chief', 'Butler', 'Rosie', 'Melody', 'Runner']
+        home = ['Chief', 'Butler', 'Rosie', 'Melody', 'Runner', 'Posey']
         api = FakeAPI([{'id': 1, 'status': 'active'}],
                       {'1': [agent('n%d' % i, RECENT) for i in range(40)]}, self.lib + home)
         run(api)
