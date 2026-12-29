@@ -30,7 +30,8 @@ repository `crewcubed/crewcubed` with **Actions: Read and write**. Nothing else.
 
 The platform gives a new coworker two initials. `cube_checker.py` runs on every tick and gives
 each new coworker that still has no picture a random cube from the Crew Cubed organization's
-coworker image library (never Zee, Otto, Ruby or Magnus), preferring cubes that workspace does
+coworker image library (never a product agent such as Zee, nor Chief's cube or the Home Crew's,
+which are only picked), preferring cubes that workspace does
 not wear yet. The Template Studio workspace is skipped.
 
 It acts on each coworker once. A run takes the coworkers made after the last run that finished

@@ -72,6 +72,20 @@ class CubeChecker(unittest.TestCase):
         run(api)
         self.assertFalse({p[2] for p in api.patches} & {'zee', 'otto', 'ruby', 'magnus'})
 
+    def test_never_a_cube_that_is_only_picked(self):
+        home = ['Chief', 'Butler', 'Rosie', 'Melody', 'Runner']
+        api = FakeAPI([{'id': 1, 'status': 'active'}],
+                      {'1': [agent('n%d' % i, RECENT) for i in range(40)]}, self.lib + home)
+        run(api)
+        self.assertEqual({p[2] for p in api.patches}, {'chase', 'grace', 'leo'})
+
+    def test_a_picked_home_cube_gets_its_picture_and_can_be_changed(self):
+        api = FakeAPI([{'id': 1, 'status': 'active'}],
+                      {'1': [agent('a', OLD, 'chase', cube=41), agent('b', OLD, 'rosie', cube=2)]},
+                      self.lib + ['Butler', 'Rosie'])
+        run(api)
+        self.assertEqual(sorted((p[1], p[2]) for p in api.patches), [('a', 'butler'), ('b', 'leo')])
+
     def test_old_coworker_left_alone(self):
         api = FakeAPI([{'id': 1, 'status': 'active'}], {'1': [agent('old', OLD)]}, self.lib)
         n, _ = run(api)
@@ -162,7 +176,9 @@ class CubeChecker(unittest.TestCase):
 
     def test_pick_numbering_matches_the_app(self):
         self.assertEqual(cc.picked_cube(agent('a', OLD, cube=39)), 'Ivy')
-        self.assertEqual(cc.picked_cube({'look': {'eyes': 'line', 'mouth': 'cat', 'material': 'knit'}}), None)
+        self.assertEqual(cc.picked_cube(agent('a', OLD, cube=40)), 'Chief')
+        self.assertEqual(cc.picked_cube(agent('a', OLD, cube=62)), 'Melody')
+        self.assertEqual(cc.picked_cube({'look': {'eyes': 'line', 'mouth': 'flat', 'material': 'knit'}}), None)
         self.assertEqual(cc.picked_cube({'look': {'eyes': 'pill', 'mouth': 'none', 'material': 'chrome'}}), None)
 
     def test_picked_cube_missing_from_library_falls_back(self):

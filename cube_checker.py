@@ -33,8 +33,8 @@ import urllib.request
 
 BASE = os.environ.get('CREWCUBED_API_BASE', 'https://app.rerun.build/api/organization/v1').rstrip('/')
 WINDOW_HOURS = 6
-# The library also holds the Praesepe product agents; new coworkers only ever get cubes.
-NOT_CUBES = {'Zee', 'Otto', 'Ruby', 'Magnus'}
+# The library also holds the Praesepe product agents, which are not cubes.
+NOT_CUBES = {'Zee', 'Otto', 'Ruby', 'Magnus', 'Runner'}
 STUDIO = 'crewcubed-template-studio'  # template workers, all pictured by hand: never touched
 
 # The phone's cube pick, as packages/contracts/src/crew-cubed-cubes.ts of crewcubed/crewcubed saves
@@ -44,7 +44,13 @@ CUBE_NAMES = [
     'Judd', 'Belle', 'Sparky', 'Hue', 'Winston', 'Gizmo', 'Sprocket', 'Stanley', 'Atlas', 'Stella',
     'Penny', 'Trek', 'Tempo', 'Poppy', 'Morgan', 'Bishop', 'Ellie', 'Flick', 'Goldie', 'Haven',
     'Roger', 'Buck', 'Page', 'Bobbi', 'Rudy', 'Shay', 'Sunny', 'Gem', 'Biscuit', 'Ivy',
+    'Chief',
+    'Butler', 'Rosie', 'Basil', 'Dottie', 'Fern', 'Cash', 'Velvet', 'Scout', 'Sage', 'Skye', 'Rex',
+    'Pip', 'Marlowe', 'Ace', 'Sarge', 'Quill', 'Nana', 'Fizz', 'Chip', 'Tux', 'Suds', 'Melody',
 ]
+# Chief's cube and the Home Crew's, for Personal workspaces, are only ever picked, as in the app:
+# at random they would land in somebody's business.
+PICKED_ONLY = set(CUBE_NAMES[40:])
 EYES = ['pill', 'round', 'happy', 'googly', 'visor', 'sleepy', 'wink', 'pixel', 'star', 'heart',
         'dot', 'brows', 'cyclops', 'shades', 'glasses', 'sparkle', 'line']
 MOUTHS = ['none', 'smile', 'open', 'cat', 'flat']
@@ -110,9 +116,9 @@ def run(apply, now=None, rng=None, since=None, until=None):
     since = since or until - dt.timedelta(hours=WINDOW_HOURS)
     rng = rng or random.Random()
     lib = call('GET', '/organization/coworker-images').get('images', [])
-    cubes = [i['id'] for i in lib if i.get('name') not in NOT_CUBES]
+    cubes = [i['id'] for i in lib if i.get('name') not in NOT_CUBES | PICKED_ONLY]
     by_name = {i.get('name'): i['id'] for i in lib if i.get('name') in CUBE_NAMES}
-    cube_ids = set(cubes)
+    cube_ids = {i['id'] for i in lib if i.get('name') not in NOT_CUBES}
     if not cubes:
         print('No cube pictures in the image library: nothing to give.')
         return {'workspaces': 0, 'new': 0, 'given': 0, 'picked': 0, 'failed': 0}
